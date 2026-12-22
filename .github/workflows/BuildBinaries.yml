@@ -13,12 +13,12 @@ jobs:
   windows-x64:
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-msbuild@v3
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 9.0.x
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install asset-check dependency
@@ -38,7 +38,7 @@ jobs:
       - name: Check native icons, default file types and zoom
         run: cmd /d /c scripts\test_icon_runtime.cmd
       - name: Upload downloads
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ExcellentZip-Windows-x64
           path: dist/*
